@@ -1,7 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
-// STUDENT TODO: This API_URL works for local development
-// For Docker, you may need to configure nginx proxy or use container networking
 const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:8080';
 
 function App() {
@@ -29,7 +27,7 @@ function App() {
       await fetch(`${API_URL}/api/todos`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ title: newTodo })
+        body: JSON.stringify({ title: newTodo }),
       });
       setNewTodo('');
       fetchTodos();
@@ -40,8 +38,8 @@ function App() {
 
   return (
     <div style={{ padding: '20px', maxWidth: '600px', margin: '0 auto' }}>
-      <h1>🚀 DevOps Todo App</h1>
-      <p>Demo: Watch UI update LIVE after CI/CD! ✨</p>
+      <h1>DevOps Todo App</h1>
+      <p>Demo: Watch UI update LIVE after CI/CD!</p>
 
       <div style={{ marginBottom: '20px' }}>
         <input
@@ -56,22 +54,27 @@ function App() {
       </div>
 
       <ul style={{ listStyle: 'none', padding: 0 }}>
-        {todos.map(todo => (
-          <li key={todo.id} style={{
-            padding: '10px',
-            border: '1px solid #ddd',
-            marginBottom: '5px',
-            display: 'flex',
-            justifyContent: 'space-between'
-          }}>
+        {todos.map((todo) => (
+          <li
+            key={todo.id}
+            style={{
+              padding: '10px',
+              border: '1px solid #ddd',
+              marginBottom: '5px',
+              display: 'flex',
+              justifyContent: 'space-between',
+            }}
+          >
             <span>{todo.title}</span>
-            <small>{todo.completed ? '✅' : '⏳'}</small>
+            <small>{todo.completed ? 'Done' : 'Pending'}</small>
           </li>
         ))}
       </ul>
 
       <div style={{ marginTop: '30px', fontSize: '12px', color: '#666' }}>
-        <p><strong>STUDENT TODO:</strong></p>
+        <p>
+          <strong>STUDENT TODO:</strong>
+        </p>
         <ul>
           <li>Dockerfile (multi-stage)</li>
           <li>Fix backend validation (broken test)</li>
